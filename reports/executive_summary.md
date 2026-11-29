@@ -8,7 +8,7 @@ Revenue grew **65%** from FY2012 to FY2016 ($25.9M → $42.8M), but **the same p
 ## What to do
 1. **Report comparable sales next to total growth** in every review, with the revenue bridge.
 2. **Run the Household price test** as set out in the [brief](../docs/price_test_brief.md): a 5% increase on a random half of product-store pairs for 12 weeks. If elasticity is about −0.4, a full Household rollout is worth about **+3% ≈ $0.4M a year** on $13.3M of revenue. If the test finds elasticity near −1, don't roll out.
-3. **Cut store stock-outs**, starting with SNAP-driven staples (41% of the losses): daily zero-sales alerts (a prototype is built; validate it against shelf checks), modestly more safety stock and SNAP-aware ordering for staples. $0.79M was lost in FY2016; about $0.2M a year is realistically recoverable.
+3. **Cut store stock-outs**, starting with SNAP-driven staples (41% of the losses): daily zero-sales alerts (a prototype is built; validate it against shelf checks), +0.5 SD of safety stock and SNAP-aware ordering for staples. $0.79M was lost in FY2016; an ordering simulation recovers 26%, about $0.2M a year.
 4. **Plan food replenishment and labor to each state's SNAP calendar**, especially in Wisconsin and Texas.
 5. **Review chain-wide gaps with merchandising:** $2.1M of FY2016 revenue was lost while listed products were dark in most stores at once. Separate deliberate range cuts from supply failures.
 6. **Visit CA_3** (the largest store, with flat comparable sales) **and WI_3** (−25% in April 2013).
@@ -23,7 +23,7 @@ The evidence for each is below.
 
 ![FY2016 revenue bridge](figures/02_revenue_bridge_fy2016.png)
 
-**2. Existing products shrank because of weak demand, not cannibalization or pricing.** Each explanation was tested directly:
+**2. Existing products shrank mainly because they sold less per day on the shelf; cannibalization and pricing were ruled out.** Each explanation was tested directly:
 - **Cannibalization: ruled out.** Store-departments that added more new products held up *better*. A placebo test (products added in other departments) shows the same.
 - **Product ageing: ruled out.** Products from every launch year declined together in FY2014–15, then recovered together.
 - **Availability: partial.** Fewer days on the shelf explain 2.0 of the 9.2-point FY2014 decline. The other 7.2 points came from lower sales per available day.
@@ -32,7 +32,7 @@ The evidence for each is below.
 
 ![Comp decline drivers](figures/09_comp_decline_drivers.png)
 
-**3. Stock-outs have cost about $0.8M a year since FY2014.** A zero-sale run is flagged when the product's own sales history makes it less than 0.1% likely.
+**3. Store stock-outs cost $0.83M, $0.88M and $0.79M in FY2014–16.** A zero-sale run is flagged when the product's own sales history makes it less than 0.1% likely.
 - **Store stock-outs:** $0.79M lost in FY2016 (1.9% of revenue).
 - **Chain-wide gaps:** another $2.1M, when products are dark in most stores at once. That's a supply or assortment question.
 - **Store long gaps:** $0.46M, when one store is dark for longer than 28 days while most other stores keep selling.
@@ -63,13 +63,13 @@ The evidence for each is below.
 | Seasonal | 14% | 10% | 5% | Buy to the season; sales shrinking 10% |
 | Long tail | 15% | 4% | 1% | Range review |
 
-SNAP-driven staples carry far more than their share of stock-outs: demand spikes on SNAP days and shelves run dry.
+SNAP-driven staples carry three times their share of stock-out losses, consistent with SNAP-day demand spikes emptying shelves.
 
 ![Product segments](figures/17_product_segments.png)
 
 **10. Stress-testing sharpened the recommendations.**
 - **Forecasting:** scored with the M5 competition's own metric (WRMSSE, 9 aggregate levels, six 28-day windows), a weekday average that adds the SNAP-day effects from finding 6 is **34% more accurate than seasonal naive** and 22% better than exponential smoothing, winning 5 of 6 windows.
-- **Stock-outs:** a weekly-ordering simulation, calibrated so today's policy loses what the detector measured, recovers **26% of losses for $85K more average inventory** (+0.5 SD safety stock), with diminishing returns after that. Scaled to all store stock-outs, about **$0.2M a year is realistically recoverable**, not $0.79M. SNAP-aware ordering saves staples about $17K a year at the same inventory.
+- **Stock-outs:** a weekly-ordering simulation, calibrated so today's policy loses what the detector measured, recovers **26% of losses for $85K more average inventory** (+0.5 SD safety stock), with diminishing returns after that. Scaled to all store stock-outs, that is about **$0.2M a year**, not the full $0.79M. SNAP-aware ordering saves staples about $17K a year at the same inventory.
 - **Alerts:** a prototype daily zero-sales alert judges each product against its own recent sales, at most 5 per store per day; items dark in 4+ other stores or for over 28 days go to merchandising. Using only data available each morning of FY2016, **61%** of alerts were later confirmed as gaps by the full detector (**43%** as store stock-outs), with **48% of store stock-out loss still ahead**; those stock-outs lasted a median 4 more days. The detector uses nearly the same test, so this is agreement, not proof. An independent test planted known stock-outs in later sales: at equal alert volume the alert catches **36% of 7-day gaps** (3% for a fixed-day rule) and 62% of 14-day gaps (13%), but only 9% of 3-day gaps. The fixed rule must wait about 20 days to stay at that volume, which is why it catches so little; a 5-day rule catches every 7-day gap but at about 85 alerts per store per day. The [pilot plan](../docs/stockout_alert_brief.md) checks shelves before any rollout.
 - **Launches:** first-month revenue per store-week alone ranks future top sellers with AUC 0.92; its top-20% picks become top sellers 71% of the time (19% at random). A logistic model with five more signals adds nothing.
 - **Price test:** the [experiment brief](../docs/price_test_brief.md) fixes the analysis in advance. Run on real sales with a planted response, the decision rule rolled out 82% of the time when the rise truly pays (consistent with the designed 89%) and never when it doesn't; estimates were unbiased.
@@ -77,10 +77,10 @@ SNAP-driven staples carry far more than their share of stock-outs: demand spikes
 ![Forecast benchmark](figures/18_forecast_benchmark.png)
 
 ## Caveats
-- **A sample, not all of Walmart:** 3,049 anonymized products in 10 stores, not total store revenue.
-- **Survivorship:** M5 includes only products still sold in 2016. Comparable sales are robust to this; total growth is not.
-- **No promotion or display data:** price-cut effects may include signage.
-- **Statistical stock-out detection:** there are no inventory records to confirm it.
-- **Segments group a continuum:** silhouette is about 0.2, so they are useful working groups rather than sharply separate types.
-- **Unknown causes:** store step changes are measured, but their causes are not in the data.
+- **A sample, not all of Walmart:** 3,049 anonymized products in 10 stores. The results describe these stores; the methods apply to any store set.
+- **Survivorship:** M5 includes only products still sold in 2016. Comparable sales compare products sold in both years, so the core finding holds; total growth is likely overstated.
+- **No promotion or display data:** price-cut effects may include signage, which is why the Household recommendation is a controlled test.
+- **Statistical stock-out detection:** there are no inventory records. A gap counts only when the product's own history makes it under 0.1% likely, and the alert was tested on planted stock-outs.
+- **Segments group a continuum:** silhouette is about 0.2; they serve as working groups, and products land in the same group 81% of the time across restarts.
+- **Unknown causes:** store step changes are measured against synthetic twins and placebo stores; their causes need a store visit.
 - **Robustness:** the FY2014–15 declines hold under every full- or near-full-year definition of comparable sales. FY2013's decline is fragile.

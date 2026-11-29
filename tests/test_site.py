@@ -14,7 +14,8 @@ def test_page_is_current_and_self_contained():
     html = site.OUT.read_text(encoding="utf-8")
     embedded = json.loads(re.search(r'application/json">(.*?)</script>', html, re.S).group(1))
     assert embedded == json.loads(json.dumps(site.page_data()))
-    assert not re.search(r"(?:src=|@import|url\(|<link)", html)  # nothing loaded from anywhere else
+    # nothing loaded from elsewhere; url(#id) is an in-page SVG gradient
+    assert not re.search(r"(?:src=|@import|url\((?!#)|<link)", html)
     assert "__" not in re.sub(r'application/json">.*?</script>', "", html, flags=re.S)  # no unfilled placeholder
 
 
