@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from retailrev.paths import OUTPUTS, ROOT
@@ -53,7 +54,23 @@ def page_data() -> dict:
         "household": float(hh.revenue_current),
         "elasticity": round(float(main.elasticity.mean()), 2),
         "growth_total": float(ann[2016] / ann[2012] - 1),
+        "worst_comp": float(comp.comp_growth.min()),
+        "snap_products": float(seg.set_index("segment").loc["SNAP-driven staples", "product_share"]),
+        "snap_losses": float(seg.set_index("segment").loc["SNAP-driven staples", "stockout_share"]),
     }
+
+
+def fixed_note() -> str:
+    """Why the fixed-day rule looks weak at matched volume: it has to wait this long to stay that quiet."""
+    a = pd.read_csv(OUTPUTS / "alert_validation.csv")
+    f = a[(a.gap_days == 7) & (a.rule == "Fixed days")].sort_values("volume")
+    vol = float(pd.read_csv(OUTPUTS / "alert_validation_matched.csv").volume.iloc[0])
+    days = float(np.interp(np.log(vol), np.log(f.volume), f.setting))
+    five = float(f.set_index("setting").loc[5, "volume"])
+    return (
+        f"At the same volume a fixed rule must wait about {days:.0f} days, which is why it catches so little; "
+        f"a 5-day rule catches every 7-day gap, but at about {five:.0f} alerts a day."
+    )
 
 
 def build() -> None:
@@ -63,6 +80,10 @@ def build() -> None:
         html.replace("__GROWTH__", f"{d['growth_total']:.0%}")
         .replace("__ELASTTXT__", f"{d['elasticity']:.2f}".replace("-", "\u2212"))
         .replace("__ELAST__", f"{d['elasticity']:.2f}")
+        .replace("__WORST__", f"{d['worst_comp']:.1%}".replace("-", "\u2212"))
+        .replace("__SNAPP__", f"{d['snap_products']:.0%}")
+        .replace("__SNAPL__", f"{d['snap_losses']:.0%}")
+        .replace("__FIXEDNOTE__", fixed_note())
     )
     html = html.replace("__DATA__", json.dumps(d).replace("</", "<\\/"))
     OUT.parent.mkdir(exist_ok=True)

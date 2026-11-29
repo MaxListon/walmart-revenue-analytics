@@ -6,7 +6,7 @@
 
 | Read (5 min) | Explore | Check the work |
 |---|---|---|
-| 📄 [Executive summary](reports/executive_summary.md)<br>🖥️ [Leadership deck (PDF)](reports/leadership_deck.pdf)<br>📅 [Sample monthly review](https://maxliston.github.io/walmart-revenue-analytics/monthly/mbr_2016-04.html) | 📊 [Dashboard](#reproduce) (11 tabs, runs locally)<br>📗 [Excel model](reports/walmart_price_test_and_segments.xlsx)<br>📓 [Exploration notebook](notebooks/01_exploration.ipynb) | 🧮 [SQL showcase](sql/showcase.sql)<br>🗂️ [Data model (dbt docs)](https://maxliston.github.io/walmart-revenue-analytics/)<br>📖 [Metrics catalog](docs/metrics_catalog.md) · 🎤 [Interview Q&A](docs/interview_prep.md) |
+| [Executive summary](reports/executive_summary.md)<br>[Leadership deck (PDF)](reports/leadership_deck.pdf)<br>[Sample monthly review](https://maxliston.github.io/walmart-revenue-analytics/monthly/mbr_2016-04.html) | [Dashboard](#reproduce) (11 tabs, runs locally)<br>[Excel model](reports/walmart_price_test_and_segments.xlsx)<br>[Exploration notebook](notebooks/01_exploration.ipynb) | [SQL showcase](sql/showcase.sql)<br>[Data model (dbt docs)](https://maxliston.github.io/walmart-revenue-analytics/)<br>[Metrics catalog](docs/metrics_catalog.md) · [Interview Q&A](docs/interview_prep.md) |
 
 **Skills shown:** SQL (DuckDB, dbt) · Python (pandas, statsmodels) · data modeling and data-quality testing · KPI definitions · A/B test design · forecasting with backtests · product segmentation (k-means) · Streamlit dashboard · Excel modeling · automated monthly reporting · executive write-ups
 
