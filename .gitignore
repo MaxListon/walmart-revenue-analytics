@@ -12,3 +12,4 @@ assets/fonts/*.ttf
 dbt/target/
 dbt/logs/
 .ruff_cache/
+outputs/tableau/.~*.twbr

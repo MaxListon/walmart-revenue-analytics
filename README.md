@@ -117,7 +117,7 @@ The same warehouse is rebuilt in [dbt](dbt/) with 34 data tests, including one t
 - **Self-contained dashboard:** it reads only the committed `outputs/`, so it deploys without the raw data ([deploy guide](docs/deploy.md)). A *Start here* tab tells the story, a sidebar glossary explains every term, and every tab offers its data as CSV.
 - **Automated monthly business review:** `python -m retailrev.report --month 2016-04` writes a one-page HTML review for any month: KPIs, an auto-written summary, a reconciling bridge, category and state tables, top movers and stock-outs ([example](https://maxliston.github.io/walmart-revenue-analytics/monthly/mbr_2016-04.html)).
 - **Metrics catalog:** one definition, formula, grain and source for every number ([docs/metrics_catalog.md](docs/metrics_catalog.md)).
-- **BI-ready:** a [one-hour Tableau Public quickstart](docs/tableau_public_quickstart.md) with four drag-and-drop extracts, plus full build guides for [Tableau](docs/tableau_build_guide.md) and [Power BI](docs/powerbi_build_guide.md).
+- **BI-ready:** a ready-made one-page Tableau workbook ([outputs/tableau/walmart_revenue_review.twbx](outputs/tableau/walmart_revenue_review.twbx): KPI cards, growth vs comparable sales, product segments and the FY2017 outlook, data packaged inside), a [one-hour Tableau Public quickstart](docs/tableau_public_quickstart.md) for building it by hand, and full build guides for [Tableau](docs/tableau_build_guide.md) and [Power BI](docs/powerbi_build_guide.md).
 - **Excel model:** [a workbook](reports/walmart_price_test_and_segments.xlsx) with a store explorer (pick a store from a dropdown; INDEX/MATCH and SUMIFS lookups plus a formula pivot by state and category), a live price-test ROI model (change the price or elasticity and everything recalculates), the segment table and comparable sales, all as formulas (`python -m retailrev.excel`).
 
 ## Data and limits
@@ -145,6 +145,7 @@ python -m retailrev.pipeline     # every analysis -> outputs/ (~5 min)
 python -m retailrev.figures      # report charts
 python -m retailrev.figures --deck   # slide-sized versions (uses Inter from assets/fonts/ if present)
 python -m retailrev.tableau      # Tableau / Power BI extracts
+python -m retailrev.tableau_workbook   # one-page Tableau workbook (needs: pip install tableauhyperapi)
 python -m retailrev.report --month 2016-04   # one-page monthly business review
 python -m retailrev.price_test   # price-test readout on a simulated result
 python -m retailrev.excel        # Excel workbook (formulas; Excel recalculates on open)

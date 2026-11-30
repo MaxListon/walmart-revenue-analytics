@@ -4,6 +4,8 @@ A one-page version of the story for Tableau Public, built from four small files 
 
 Regenerate the files any time with `python -m retailrev.tableau --public` (it reads only `outputs/*.csv`).
 
+**Shortcut:** the finished dashboard is already built as [`outputs/tableau/walmart_revenue_review.twbx`](../outputs/tableau/walmart_revenue_review.twbx). It packages its own data as Tableau extracts, so it opens in Tableau Public with no setup: open it, check it, then **File → Save to Tableau Public As…** (step 6). Rebuild it after the files change with `python -m retailrev.tableau_workbook`, which needs Tableau's Hyper API (`pip install tableauhyperapi`). The steps below build the same page by hand.
+
 | File | One row per | Feeds |
 |---|---|---|
 | `kpis.csv` | headline number (5) | KPI tiles |
@@ -20,33 +22,33 @@ Regenerate the files any time with `python -m retailrev.tableau --public` (it re
 ## 1. Sheet "KPIs" (10 min) · `kpis`
 1. Drag `kpi` to **Columns**, then sort it by `order` (right-click `kpi` → *Sort* → *Field* → `order`, Minimum, Ascending).
 2. Drag `display` to **Text** on the Marks card, then `note` to **Text** as well.
-3. Drag `kpi` to **Text** too. Click **Text** and lay out the label as three lines: `<kpi>` (size 9, `#52514e`), `<display>` (size 22, bold, `#14213d`) and `<note>` (size 9, `#52514e`).
+3. Drag `kpi` to **Text** too. Click **Text** and lay out the label as three lines: `<kpi>` (size 9, `#4a4f66`), `<display>` (size 22, bold, `#931a26`) and `<note>` (size 9, `#4a4f66`).
 4. Right-click the column header → uncheck *Show Header*, since the label now carries the name.
 
 ## 2. Sheet "Growth" (10 min) · `growth`
 1. `fiscal_year` to **Columns**, then `measure` to **Columns** to the right of it, so the bars sit side by side.
 2. `growth` to **Rows**. Right-click the axis → *Format* → *Numbers* → *Percentage*, 0 decimals.
-3. `color_key` to **Color**, then *Edit Colors*: **Total** `#c3c2b7`, **Comp up** `#2a78d6`, **Comp down** `#e34948`.
+3. `color_key` to **Color**, then *Edit Colors*: **Total** `#2f3e6e` (navy), **Comp up** `#1d6b74` (teal), **Comp down** `#931a26` (crimson).
 4. `label` to **Label**.
-5. Hide the `measure` header and use the title as the legend: *"Revenue grew every year (gray), but the same products sold less for three years (red)"*.
+5. Use the title as the legend: *"Revenue grew every year; the same products sold less for three"*, with a second line saying which bar is which (comparable sales in red or teal, total growth in navy).
 
 ## 3. Sheet "Segments" (10 min) · `segments`
 1. `segment_order` then `segment` to **Rows**. Right-click `segment_order` → uncheck *Show Header*.
 2. `measure` to **Rows** after `segment`, so each segment gets three bars, and `measure` to **Color** as well.
 3. `share` to **Columns**. Format the axis as a percentage, 0 decimals.
-4. Colors: **Share of products** `#c3c2b7`, **Share of revenue** `#2a78d6`, **Share of stock-out losses** `#e34948`.
+4. Colors: **Share of products** `#2f3e6e`, **Share of revenue** `#1d6b74`, **Share of stock-out losses** `#931a26`.
 5. `playbook` to **Tooltip**.
 6. Title: *"SNAP-driven staples: 14% of products, 41% of stock-out losses"*.
 
 ## 4. Sheet "Outlook" (10 min) · `outlook`
 1. `fiscal_week` to **Columns** (keep it discrete or make it continuous), `revenue` to **Rows**.
-2. `series` to **Color**: **FY2016 actual** `#c3c2b7`, **FY2017 actual** `#2a78d6`, **FY2017 forecast** `#2a78d6`.
-3. Give the forecast a lighter blue (`#86b6ef`) so it reads as a projection.
+2. `series` to **Color**: **FY2016 actual** `#2f3e6e`, **FY2017 actual** `#1d6b74`, **FY2017 forecast** `#8fc1c6`.
+3. The lighter teal makes the forecast read as a projection.
 4. Format the axis as currency (`$`, 0 decimals, display units: thousands).
 5. Title: *"FY2017 is tracking to $48.7M (+13.8%)"*.
 
 ## 5. Dashboard (10 min)
-**Size:** Fixed, 1200 × 820. Background `#f7f6f2`.
+**Size:** Fixed, 1200 × 820. Background `#fbf3e4`.
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
@@ -75,4 +77,4 @@ Regenerate the files any time with `python -m retailrev.tableau --public` (it re
 ## Check before publishing
 - The KPI tiles read **$42.8M · +5.6% · 43% · $0.79M · $48.7M**: the same numbers as the executive summary.
 - No chart uses two y-axes.
-- Colors match the dashboard and deck: blue up, red down, gray for totals and context.
+- Colors match the case-study page: crimson for declines and losses, teal for gains, navy for totals.
