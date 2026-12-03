@@ -4,6 +4,8 @@ A one-page version of the story for Tableau Public, built from four small files 
 
 Regenerate the files any time with `python -m retailrev.tableau --public` (it reads only `outputs/*.csv`).
 
+**Live version:** [Walmart Revenue Performance Review on Tableau Public](https://public.tableau.com/app/profile/maxwell.liston/viz/WalmartRevenuePerformanceReview/Dashboard).
+
 **Shortcut:** the finished dashboard is already built as [`outputs/tableau/walmart_revenue_review.twbx`](../outputs/tableau/walmart_revenue_review.twbx). It packages its own data as Tableau extracts, so it opens in Tableau Public with no setup: open it, check it, then **File → Save to Tableau Public As…** (step 6). Rebuild it after the files change with `python -m retailrev.tableau_workbook`, which needs Tableau's Hyper API (`pip install tableauhyperapi`). The steps below build the same page by hand.
 
 | File | One row per | Feeds |
