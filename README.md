@@ -2,6 +2,8 @@
 
 **Revenue at 10 Walmart stores grew 65% in four years, but the same products in the same stores sold less for three of those years.** Using 59M rows of real Walmart sales, this project measures how much growth was real, explains why existing products shrank, and sizes what to do next: stock-outs, SNAP-day timing, a price test and the FY2017 outlook.
 
+[![Case study web page: revenue grew 65%, but the same products sold less](docs/site_preview.png)](https://maxliston.github.io/walmart-revenue-analytics/)
+
 [![CI](https://github.com/MaxListon/walmart-revenue-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/MaxListon/walmart-revenue-analytics/actions/workflows/ci.yml) 60 tests + 34 dbt data checks
 
 | Read (5 min) | Explore | Check the work |
