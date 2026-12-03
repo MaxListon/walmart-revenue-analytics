@@ -8,7 +8,9 @@
 
 | Read (5 min) | Explore | Check the work |
 |---|---|---|
-| [Case study (web page)](https://maxliston.github.io/walmart-revenue-analytics/)<br>[Executive summary](reports/executive_summary.md)<br>[Leadership deck (PDF)](reports/leadership_deck.pdf)<br>[Sample monthly review](https://maxliston.github.io/walmart-revenue-analytics/monthly/mbr_2016-04.html) | [Tableau dashboard (live)](https://public.tableau.com/app/profile/maxwell.liston/viz/WalmartRevenuePerformanceReview/Dashboard)<br>[Dashboard](#reproduce) (11 tabs, runs locally)<br>[Excel model](reports/walmart_price_test_and_segments.xlsx)<br>[Exploration notebook](notebooks/01_exploration.ipynb) | [SQL showcase](sql/showcase.sql)<br>[Data model (dbt docs)](https://maxliston.github.io/walmart-revenue-analytics/dbt-docs/)<br>[Metrics catalog](docs/metrics_catalog.md) · [Interview Q&A](docs/interview_prep.md) |
+| [Case study (web page)](https://maxliston.github.io/walmart-revenue-analytics/)<br>[Executive summary](reports/executive_summary.md) | [Tableau dashboard (live)](https://public.tableau.com/app/profile/maxwell.liston/viz/WalmartRevenuePerformanceReview/Dashboard)<br>[Leadership deck (PDF)](reports/leadership_deck.pdf) | [SQL showcase](sql/showcase.sql)<br>[Data model (dbt docs)](https://maxliston.github.io/walmart-revenue-analytics/dbt-docs/) |
+
+**More:** [Sample monthly review](https://maxliston.github.io/walmart-revenue-analytics/monthly/mbr_2016-04.html) · [Streamlit dashboard](#reproduce) (11 tabs, runs locally) · [Excel model](reports/walmart_price_test_and_segments.xlsx) · [Exploration notebook](notebooks/01_exploration.ipynb) · [Metrics catalog](docs/metrics_catalog.md)
 
 **Skills shown:** SQL (DuckDB, dbt) · Python (pandas, statsmodels) · data modeling and data-quality testing · KPI definitions · A/B test design · forecasting with backtests · product segmentation (k-means) · Tableau and Streamlit dashboards · Excel modeling · automated monthly reporting · executive write-ups
 
@@ -166,7 +168,7 @@ src/retailrev/  pipeline and analyses: drivers, stockouts, pricing, price_events
 notebooks/      exploratory analysis with a findings log
 outputs/        every result as CSV (+ tableau/ extracts, also used for Power BI)
 reports/        executive summary, leadership deck (PDF), 20 figures, dashboard GIF, price-test readout, Excel model, monthly/ reviews
-docs/           metrics catalog, price-test brief, interview Q&A, Tableau and Power BI build guides, deploy guide
+docs/           metrics catalog, price-test brief, Tableau and Power BI build guides, deploy guide
 site/           interactive case study: one self-contained HTML page, built by `python -m retailrev.site`
 app.py          Streamlit dashboard entry point (11 tabs, starting with a story tab)
 dashboard/      one module per tab, each with render(); common.py holds the palette, loaders and widgets
