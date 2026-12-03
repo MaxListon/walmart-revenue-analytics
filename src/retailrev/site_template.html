@@ -3,9 +3,9 @@
 <title>The growth that wasn’t</title>
 <meta name="description" content="Five years of sales from ten Walmart stores, and what the headline growth number left out.">
 <style>
-:root{--paper:#fbf3e4;--ink:#1d2340;--ink2:#4c4e62;--ink3:#7d7886;--rule:#e8d9bd;--box:#edf0f7;--red:#931a26;--teal:#1d6b74;--slate:#2f3e6e;--link:#1d6b74;
+:root{--paper:#fbf3e4;--ink:#1d2340;--ink2:#4c4e62;--ink3:#7d7886;--rule:#e8d9bd;--box:#edf0f7;--red:#8a1520;--red-ink:#8a1520;--teal:#1d6b74;--slate:#2f3e6e;--link:#1d6b74;
 --serif:Charter,"Bitstream Charter","Iowan Old Style","Sitka Text",Cambria,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif;--geo:Futura,"Futura PT","Century Gothic","Avenir Next",var(--sans)}
-@media (prefers-color-scheme:dark){:root{--paper:#141a2e;--ink:#f4e9d8;--ink2:#c7bcab;--ink3:#8f8a9b;--rule:#2b3354;--box:#1f2849;--red:#f45f5f;--teal:#4fb3bc;--slate:#c5ccff;--link:#7fd0d7}}
+@media (prefers-color-scheme:dark){:root{--paper:#141a2e;--ink:#f4e9d8;--ink2:#c7bcab;--ink3:#8f8a9b;--rule:#2b3354;--box:#1f2849;--red:#e5383b;--red-ink:#ec4a4a;--teal:#4fb3bc;--slate:#c5ccff;--link:#7fd0d7}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.65 var(--serif)}
 main{max-width:720px;margin:0 auto;padding:0 20px 96px}
@@ -24,10 +24,10 @@ h1{font-size:clamp(36px,6.6vw,60px);line-height:1.04;margin:0 0 18px}
 .stats{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule);margin-top:8px}
 .stat{padding:26px 0}.stat+.stat{padding-left:24px;border-left:1px solid var(--rule)}
 .stat .n{font-family:var(--geo);font-size:clamp(42px,8vw,60px);font-weight:600;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums lining-nums;color:var(--teal)}
-.stat .neg{color:var(--red)}.stat .what{display:block;font-size:14px;line-height:1.4;color:var(--ink2);margin-top:10px;max-width:24ch}
+.stat .neg{color:var(--red-ink)}.stat .what{display:block;font-size:14px;line-height:1.4;color:var(--ink2);margin-top:10px;max-width:24ch}
 section{padding-top:68px}
-.num{font-family:var(--geo);font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--red);margin:0 0 12px;display:flex;align-items:center;gap:12px}
-.num b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#d8656b 0,var(--red) 55%,#5c0d15 100%);color:var(--paper);font-size:14px;letter-spacing:0;box-shadow:inset 0 -2px 4px rgba(0,0,0,.25),0 2px 6px rgba(147,26,38,.35)}
+.num{font-family:var(--geo);font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--red-ink);margin:0 0 12px;display:flex;align-items:center;gap:12px}
+.num b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#e0605f 0,var(--red) 55%,#55090f 100%);color:var(--paper);font-size:14px;letter-spacing:0;box-shadow:inset 0 -2px 4px rgba(0,0,0,.25),0 2px 6px rgba(138,21,32,.35)}
 h2{font-size:30px;line-height:1.15;margin:0 0 14px}
 p{margin:0 0 18px}
 figure{margin:28px 0 8px}
@@ -56,7 +56,7 @@ footer p{margin:0 0 8px}
 .tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font-size:13px;line-height:1.4;padding:6px 9px;opacity:0;max-width:260px;z-index:9}
 .legend{font-family:var(--sans);font-size:13px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0 6px}.legend i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
 .scale{margin:44px 0 0;padding:26px 28px;background:var(--box);border-radius:18px}
-.scale h3{font-family:var(--geo);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0 0 16px}
+.scale h3{font-family:var(--geo);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--red-ink);margin:0 0 16px}
 .scale .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 24px}
 .scale .v{display:block;font-family:var(--geo);font-size:30px;font-weight:600;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums lining-nums}
 .scale .k{display:block;font-family:var(--sans);font-size:13px;line-height:1.35;color:var(--ink2);margin-top:4px}
