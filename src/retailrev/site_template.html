@@ -2,10 +2,22 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The growth that wasn’t</title>
 <meta name="description" content="Five years of sales from ten Walmart stores, and what the headline growth number left out.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141a2e'/%3E%3Ccircle cx='32' cy='44' r='17' fill='%23ef5050'/%3E%3Crect x='0' y='44' width='64' height='20' fill='%23141a2e'/%3E%3Crect x='12' y='47' width='40' height='4' rx='2' fill='%23ef5050'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://maxliston.github.io/walmart-revenue-analytics/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Revenue grew 65%. The products already on the shelves sold less.">
+<meta property="og:description" content="A Walmart retail case study on 59M rows of real sales: how much growth was real, why existing products shrank, and what to do next.">
+<meta property="og:url" content="https://maxliston.github.io/walmart-revenue-analytics/">
+<meta property="og:image" content="https://maxliston.github.io/walmart-revenue-analytics/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Case study headline: Revenue grew 65%. The products already on the shelves sold less.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Maxwell Liston">
+<script data-goatcounter="https://maxliston.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
-:root{--paper:#fbf3e4;--ink:#1d2340;--ink2:#4c4e62;--ink3:#7d7886;--rule:#e8d9bd;--box:#edf0f7;--red:#8a1520;--red-ink:#8a1520;--teal:#1d6b74;--slate:#2f3e6e;--link:#1d6b74;
+:root{--paper:#fbf3e4;--ink:#1d2340;--ink2:#4c4e62;--ink3:#6c6775;--rule:#e8d9bd;--box:#edf0f7;--red:#8a1520;--red-ink:#8a1520;--teal:#1d6b74;--slate:#2f3e6e;--link:#1d6b74;
 --serif:Charter,"Bitstream Charter","Iowan Old Style","Sitka Text",Cambria,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif;--geo:Futura,"Futura PT","Century Gothic","Avenir Next",var(--sans)}
-@media (prefers-color-scheme:dark){:root{--paper:#141a2e;--ink:#f4e9d8;--ink2:#c7bcab;--ink3:#8f8a9b;--rule:#2b3354;--box:#1f2849;--red:#ef5050;--red-ink:#ef5050;--teal:#4fb3bc;--slate:#c5ccff;--link:#7fd0d7}}
+@media (prefers-color-scheme:dark){:root{--paper:#141a2e;--ink:#f4e9d8;--ink2:#c7bcab;--ink3:#8f8a9b;--rule:#2b3354;--box:#1f2849;--red:#ef5050;--red-ink:#ef5050;--red-box:#f26464;--teal:#4fb3bc;--slate:#c5ccff;--link:#7fd0d7}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.65 var(--serif)}
 main{max-width:720px;margin:0 auto;padding:0 20px 96px}
@@ -56,7 +68,7 @@ footer p{margin:0 0 8px}
 .tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font-size:13px;line-height:1.4;padding:6px 9px;opacity:0;max-width:260px;z-index:9}
 .legend{font-family:var(--sans);font-size:13px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0 6px}.legend i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
 .scale{margin:44px 0 0;padding:26px 28px;background:var(--box);border-radius:18px}
-.scale h3{font-family:var(--geo);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--red-ink);margin:0 0 16px}
+.scale h2{font-family:var(--geo);font-size:13px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase;color:var(--red-box,var(--red-ink));margin:0 0 16px}
 .scale .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 24px}
 .scale .v{display:block;font-family:var(--geo);font-size:30px;font-weight:600;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums lining-nums}
 .scale .k{display:block;font-family:var(--sans);font-size:13px;line-height:1.35;color:var(--ink2);margin-top:4px}
@@ -94,7 +106,7 @@ footer p{margin:0 0 8px}
 <div class="stat"><span class="n">+__GROWTH__</span><span class="what">total revenue, FY2012 to FY2016</span></div>
 <div class="stat"><span class="n neg">__WORST__</span><span class="what">same products, same stores, in the worst year (FY2014)</span></div>
 </div>
-<div class="scale"><h3>Behind this page</h3><div class="grid">
+<div class="scale"><h2>Behind this page</h2><div class="grid">
 <div><span class="v">__ROWS__</span><span class="k">rows of daily sales: one per product, store and day</span></div>
 <div><span class="v">3,049</span><span class="k">products across 10 stores in California, Texas and Wisconsin</span></div>
 <div><span class="v">5+ years</span><span class="k">of daily data, Jan 2011 to May 2016</span></div>
@@ -199,7 +211,7 @@ footer p{margin:0 0 8px}
 
 <footer>
 <p><a href="https://public.tableau.com/app/profile/maxwell.liston/viz/WalmartRevenuePerformanceReview/Dashboard">Tableau dashboard</a> · <a href="https://github.com/MaxListon/walmart-revenue-analytics">Code and methods on GitHub</a> · <a href="https://github.com/MaxListon/walmart-revenue-analytics/blob/main/reports/executive_summary.md">Executive summary</a> · <a href="https://github.com/MaxListon/walmart-revenue-analytics/blob/main/reports/leadership_deck.pdf">Leadership deck (PDF)</a></p>
-<p>Independent project, not affiliated with Walmart.</p>
+<p>Independent project, not affiliated with Walmart. No cookies; visits are counted anonymously with <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>.</p>
 </footer>
 </main><div class="tip" id="tip" role="status"></div>
 <script id="data" type="application/json">__DATA__</script>
