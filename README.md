@@ -1,6 +1,8 @@
 # Walmart Revenue Performance Review
 
-**Revenue at 10 Walmart stores grew 65% in four years, but the same products in the same stores sold less for three of those years.** Using 59M rows of real Walmart sales, this project measures how much growth was real, explains why existing products shrank, and sizes what to do next: stock-outs, SNAP-day timing, a price test and the FY2017 outlook.
+**Revenue at 10 Walmart stores grew 65% in four years, but the same products in the same stores sold less for three of those years.** Using 59M rows of real Walmart sales, this project measures how much growth was real, explains why existing products shrank, and sizes what to do next.
+
+*Data: the public M5 dataset of real Walmart daily sales (3,049 products, 10 stores in CA, TX and WI, Jan 2011 – May 2016). [Source and limits](#data-and-limits).*
 
 [![Case study web page: revenue grew 65%, but the same products sold less](docs/site_preview.png)](https://maxliston.github.io/walmart-revenue-analytics/)
 
@@ -14,42 +16,36 @@
 
 **Skills shown:** SQL (DuckDB, dbt) · Python (pandas, statsmodels) · data modeling and data-quality testing · KPI definitions · A/B test design · forecasting with backtests · product segmentation (k-means) · Tableau and Streamlit dashboards · Excel modeling · automated monthly reporting · executive write-ups
 
+## The story in three findings
+
 ![Total vs comparable growth](reports/figures/01_growth_vs_comp.png)
-
-**In short:** total revenue rose every year because products were added. The same products sold less in FY2013–15, mainly because they sold less per day on the shelf, then grew 5.6% in FY2016. The largest sized opportunities are store stock-outs (≈$0.2M a year recoverable), SNAP-day food planning and a Household price test (≈$0.4M a year if elasticity is −0.4).
-
-## Five findings
 
 **1. Less than half of FY2016 growth came from existing products.** Comparable sales (same products, same stores, a full year in both years) fell **−3.5%, −9.2%, −5.9%** in FY2013–15 while total revenue rose, then grew **+5.6%** in FY2016 (95% CI +2.9% to +8.4%). Only **43%** of FY2016's +$4.7M came from existing products; the other 57% came from products added in FY2015 and FY2016, net of products dropped.
 
 **2. Existing products sold less per day on the shelf; cannibalization and pricing were ruled out.** Departments that added more products held up *better*. Products from every launch year fell together. Fewer days on the shelf explain 2.0 of FY2014's 9.2-point drop; the other 7.2 points came from lower sales per available day. Walmart held food prices 1.4–1.7 points *below* food inflation (BLS CPI) while volume still fell, and raised them 0.7 points *above* it in FY2016 as sales recovered. The timing matches Walmart's weakest reported year (U.S. comps −0.6% in FY2014).
 
-**3. Four levers, each sized.**
-- **Stock-outs:** **$0.83M, $0.88M and $0.79M** of revenue lost in FY2014, FY2015 and FY2016.
-- **Price sensitivity:** Household looks least price-sensitive in the main model (elasticity about **−0.4**), but the robustness checks are noisy, so it needs a test before any rollout.
-- **Temporary price cuts:** rare under Walmart's everyday-low-price model, about $20K of discount a year with no clear unit lift. Not a priority.
-- **SNAP days:** food revenue is **9% (CA) to 28% (WI)** higher on SNAP benefit days; household and hobby sales move about 2%.
-- **FY2017:** tracking to **$48.7M (+13.8%)**, range $48.1M–$49.3M; a chain run-rate gives $50.0M.
+**3. Stock-outs are the largest fixable loss, and they cluster in SNAP-driven staples.** Store stock-outs cost **$0.83M, $0.88M and $0.79M** of revenue in FY2014, FY2015 and FY2016. **SNAP-driven staples are 14% of products but 41% of those losses**, consistent with SNAP-day demand spikes emptying shelves (food revenue is **9% (CA) to 28% (WI)** higher on SNAP benefit days). In an ordering simulation calibrated to the measured losses, +0.5 SD of safety stock ($85K more average inventory) wins back **26%**, about **$0.2M a year**.
 
-**4. Five product segments need five different playbooks.** Grouping all 3,049 products by how they sell (speed, gaps, seasonality, SNAP lift, stock-outs) gives **core fast movers** (27% of products, 46% of revenue), **SNAP-driven staples**, **availability risk**, **seasonal** and **long tail**. The surprise: **SNAP-driven staples are 14% of products but 41% of store stock-out losses**, consistent with SNAP-day demand spikes emptying shelves.
-
-**5. Stress-testing sharpened the recommendations.**
-- **Forecasting:** on the M5 competition's own accuracy metric, a weekday average that adds this project's SNAP effects beats the standard seasonal-naive benchmark by **34%** and exponential smoothing by 22%, winning 5 of 6 test windows. The SNAP finding measurably improves forecasts.
-- **Stock-outs:** an ordering simulation calibrated to the measured losses recovers **26%** of them with +0.5 SD of safety stock ($85K more average inventory), about **$0.2M a year** of the $0.79M; SNAP-aware ordering cuts staples' losses by about $17K a year at the same inventory.
-- **Stock-out alerts:** a [daily alert](src/retailrev/stock_alerts.py) that judges each product against its own last 28 days (a product that sells every day is flagged on its 3rd quiet day; slow sellers wait weeks), at most 5 a store a day, with chain-wide gaps sent to merchandising. On FY2016 the full detector later confirmed **61%** of alerts as gaps (**43%** as store stock-outs), with **48%** of the store stock-out loss still ahead. That measures agreement with a closely related detector. A stricter, independent test [plants known stock-outs](src/retailrev/alert_validation.py) in later sales: at equal alert volume it catches **36%** of 7-day gaps (3% for a fixed-day rule) and **62%** of 14-day gaps (13%), but only 9% of 3-day gaps. The fixed rule must wait about 20 days to stay at that volume, which is why it catches so little; a 5-day rule catches every 7-day gap but at about 85 alerts per store per day. See the [product brief](docs/stockout_alert_brief.md).
-- **Launches:** a product's **first-month revenue per store-week** already ranks future top sellers well (AUC 0.92; its top-20% picks become top sellers 71% of the time vs 19% at random). A fuller model adds nothing.
-- **Price test:** a [brief that fixes the analysis in advance](docs/price_test_brief.md) and a [readout run on a simulated result](reports/price_test_readout.md): across 40 repeats, the decision rule rolled out 82% of the time when the rise truly pays and never when it doesn't.
-
-![Dashboard demo](reports/figures/dashboard_demo.gif)
-
-## Recommendations
+## What to do
 | Action | Evidence | First step |
 |---|---|---|
 | Report comparable sales next to total growth | Total growth hid three years of decline | Add comp + revenue bridge to the monthly review |
-| Test a **5%** Household price increase | Main model says ≈ −0.4, but checks are noisy; worth ≈ $0.4M a year if −0.4 holds | Randomize half of product-store pairs for 12 weeks (89% power; [brief](docs/price_test_brief.md)) |
 | Cut store stock-outs, starting with SNAP-driven staples | $0.79M lost in FY2016, 41% of it in SNAP-driven staples; 26% (≈$0.2M a year) recoverable in simulation | Pilot the daily zero-sales alert (up to 5 a store a day); +0.5 SD safety stock; SNAP-aware ordering for staples |
-| Review chain-wide gaps with merchandising | $2.1M lost in FY2016 while listed products were dark in most stores at once | Separate deliberate range cuts from supply failures |
 | Plan food stock and labor to the SNAP calendar | Food +9% to +28% on SNAP days, sagging to −19% by month-end in Wisconsin (−27% on the 1st) | Shift replenishment into SNAP windows |
+| Test a **5%** Household price increase | Main model says ≈ −0.4, but checks are noisy; worth ≈ $0.4M a year if −0.4 holds | Randomize half of product-store pairs for 12 weeks (89% power; [brief](docs/price_test_brief.md)) |
+| Review chain-wide gaps with merchandising | $2.1M lost in FY2016 while listed products were dark in most stores at once | Separate deliberate range cuts from supply failures |
+
+## Extensions: deeper checks behind the recommendations
+These test and extend the three findings. Each has its own method, test and output, but none changes the main story.
+
+- **Price sensitivity:** Household looks least price-sensitive in the main model (elasticity about **−0.4**), but the robustness checks are noisy, so it needs a test before any rollout. A [brief fixes the analysis in advance](docs/price_test_brief.md), and a [readout run on a simulated result](reports/price_test_readout.md) shows the decision rule rolled out 82% of the time across 40 repeats when the rise truly pays, and never when it doesn't. Temporary price cuts are rare under Walmart's everyday-low-price model (about $20K of discount a year, no clear unit lift) and not a priority.
+- **Product segments:** grouping all 3,049 products by how they sell (speed, gaps, seasonality, SNAP lift, stock-outs) gives five playbooks: **core fast movers** (27% of products, 46% of revenue), **SNAP-driven staples**, **availability risk**, **seasonal** and **long tail**.
+- **Daily forecasting:** on the M5 competition's own accuracy metric, a weekday average that adds this project's SNAP effects beats the standard seasonal-naive benchmark by **34%** and exponential smoothing by 22%, winning 5 of 6 test windows. The SNAP finding measurably improves forecasts.
+- **Stock-out alerts:** a [daily alert](src/retailrev/stock_alerts.py) judges each product against its own last 28 days (a product that sells every day is flagged on its 3rd quiet day; slow sellers wait weeks), at most 5 a store a day, with chain-wide gaps sent to merchandising. A test that [plants known stock-outs](src/retailrev/alert_validation.py) in later sales shows that at equal alert volume it catches **36%** of 7-day gaps (3% for a fixed-day rule) and **62%** of 14-day gaps (13%), but only 9% of 3-day gaps. SNAP-aware ordering cuts staples' losses by about $17K a year at the same inventory. See the [product brief](docs/stockout_alert_brief.md).
+- **Launches:** a product's **first-month revenue per store-week** already ranks future top sellers well (AUC 0.92; its top-20% picks become top sellers 71% of the time vs 19% at random). A fuller model adds nothing.
+- **FY2017 outlook:** tracking to **$48.7M (+13.8%)**, range $48.1M–$49.3M; a chain run-rate gives $50.0M.
+
+![Dashboard demo](reports/figures/dashboard_demo.gif)
 
 ## What's in the analysis
 
