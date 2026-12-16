@@ -25,10 +25,10 @@ The evidence for each is below.
 
 **2. Existing products shrank mainly because they sold less per day on the shelf; cannibalization and pricing were ruled out.** Each explanation was tested directly:
 - **Cannibalization: ruled out.** Store-departments that added more new products held up *better*. A placebo test (products added in other departments) shows the same.
-- **Product ageing: ruled out.** Products from every launch year declined together in FY2014–15, then recovered together.
+- **Product ageing: ruled out.** Every launch-year group sold fewer units in FY2014 and again in FY2015, so it wasn't just older products fading. Every group's revenue grew in FY2016.
 - **Availability: partial.** Fewer days on the shelf explain 2.0 of the 9.2-point FY2014 decline. The other 7.2 points came from lower sales per available day.
 - **Pricing: ruled out.** Walmart held food prices 1.4–1.7 points *below* food-at-home inflation (BLS CPI) in FY2014–15, yet volume still fell. In FY2016 it priced 0.7 points *above* inflation, and comparable sales recovered anyway.
-- **Timing:** same-item food sales turned negative in Oct 2012 and recovered in Apr 2014. That matches Walmart's weakest reported year (U.S. comparable sales −0.6% in FY2014).
+- **Timing:** same-item food sales fell year over year every month from Oct 2012 through Mar 2014, swung between gains and losses until mid-2015, then mostly grew. The unbroken decline spans Walmart's weakest reported year (U.S. comparable sales −0.6% in FY2014).
 
 ![Comp decline drivers](figures/09_comp_decline_drivers.png)
 
@@ -53,7 +53,7 @@ The evidence for each is below.
 
 **8. FY2017 outlook: $48.7M (range $48.1–49.3M).** The method projects each store from its own trend but stops CA_2's one-time jump from compounding after its anniversary. It won a backtest across three years (average full-year error 0.9%). A naive chain run-rate would say $50.0M, likely about $1.3M too high (its own range, $48.2–51.9M, is wide).
 
-**9. Five product segments need different playbooks.** Clustering all 3,049 products on five sales behaviours (speed, share of weeks with no sales, seasonality, SNAP-day lift, stock-out losses) gives five stable groups (products land in the same group 81% of the time across random restarts):
+**9. Five product segments need different playbooks.** Clustering all 3,049 products on five sales behaviours (speed, share of weeks with no sales, seasonality, SNAP-day lift, stock-out losses) gives five groups that hold up well across random restarts (adjusted Rand index 0.81, where 1 is identical and 0 is chance):
 
 | Segment | Products | Revenue | Store stock-out losses | Playbook |
 |---|---|---|---|---|
@@ -81,6 +81,6 @@ SNAP-driven staples carry three times their share of stock-out losses, consisten
 - **Survivorship:** M5 includes only products still sold in 2016. Comparable sales compare products sold in both years, so the core finding holds; total growth is likely overstated.
 - **No promotion or display data:** price-cut effects may include signage, which is why the Household recommendation is a controlled test.
 - **Statistical stock-out detection:** there are no inventory records. A gap counts only when the product's own history makes it under 0.1% likely, and the alert was tested on planted stock-outs.
-- **Segments group a continuum:** silhouette is about 0.2; they serve as working groups, and products land in the same group 81% of the time across restarts.
+- **Segments group a continuum:** silhouette is about 0.2; they serve as working groups, and they agree well across random restarts (adjusted Rand index 0.81).
 - **Unknown causes:** store step changes are measured against synthetic twins and placebo stores; their causes need a store visit.
 - **Robustness:** the FY2014–15 declines hold under every full- or near-full-year definition of comparable sales. FY2013's decline is fragile.

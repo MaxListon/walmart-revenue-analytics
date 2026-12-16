@@ -135,7 +135,7 @@ def render() -> None:
     chapter(3, "Existing products shrank because of weaker demand, not cannibalization or pricing", "Why comp fell")
     v = st.columns(4)
     v[0].markdown("**Cannibalization: ruled out.** Departments that added more products held up *better*.")
-    v[1].markdown("**Product ageing: ruled out.** Old and new products fell together, then recovered together.")
+    v[1].markdown("**Product ageing: ruled out.** Every launch-year group sold fewer units in FY2014 and again in FY2015.")
     v[2].markdown(
         f"**Availability: partial.** Fewer days on the shelf explain {abs(av14.availability_pts) * 100:.1f} of "
         f"FY2014's {abs(av14.comp_growth) * 100:.1f}-point drop."

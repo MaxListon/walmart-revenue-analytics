@@ -22,7 +22,7 @@
 
 **1. Less than half of FY2016 growth came from existing products.** Comparable sales (same products, same stores, a full year in both years) fell **−3.5%, −9.2%, −5.9%** in FY2013–15 while total revenue rose, then grew **+5.6%** in FY2016 (95% CI +2.9% to +8.4%). Only **43%** of FY2016's +$4.7M came from existing products; the other 57% came from products added in FY2015 and FY2016, net of products dropped.
 
-**2. Existing products sold less per day on the shelf; cannibalization and pricing were ruled out.** Departments that added more products held up *better*. Products from every launch year fell together. Fewer days on the shelf explain 2.0 of FY2014's 9.2-point drop; the other 7.2 points came from lower sales per available day. Walmart held food prices 1.4–1.7 points *below* food inflation (BLS CPI) while volume still fell, and raised them 0.7 points *above* it in FY2016 as sales recovered. The timing matches Walmart's weakest reported year (U.S. comps −0.6% in FY2014).
+**2. Existing products sold less per day on the shelf; cannibalization and pricing were ruled out.** Departments that added more products held up *better*. Old and new products alike sold fewer units: every launch-year group was down in FY2014 and again in FY2015. Fewer days on the shelf explain 2.0 of FY2014's 9.2-point drop; the other 7.2 points came from lower sales per available day. Walmart held food prices 1.4–1.7 points *below* food inflation (BLS CPI) while volume still fell, and raised them 0.7 points *above* it in FY2016 as sales recovered. The timing matches Walmart's weakest reported year (U.S. comps −0.6% in FY2014).
 
 **3. Stock-outs are the largest fixable loss, and they cluster in SNAP-driven staples.** Store stock-outs cost **$0.83M, $0.88M and $0.79M** of revenue in FY2014, FY2015 and FY2016. **SNAP-driven staples are 14% of products but 41% of those losses**, consistent with SNAP-day demand spikes emptying shelves (food revenue is **9% (CA) to 28% (WI)** higher on SNAP benefit days). In an ordering simulation calibrated to the measured losses, +0.5 SD of safety stock ($85K more average inventory) wins back **26%**, about **$0.2M a year**.
 
@@ -133,7 +133,7 @@ Each limit, and how the analysis handles it:
 | **No promotion or display data:** price cuts may carry "Rollback" signage effects | The Household recommendation is a controlled test, not a price rise |
 | **Unknown store causes** | Store jumps are measured against a synthetic twin and placebo stores; causes need a store visit |
 | **SNAP shows timing, not new spending** | The recommendation is about timing stock and staff, not new revenue |
-| **Segments group a continuum** (silhouette about 0.2) | Used as working groups for playbooks; products land in the same group 81% of the time across restarts |
+| **Segments group a continuum** (silhouette about 0.2) | Used as working groups for playbooks; groupings agree well across random restarts (adjusted Rand index 0.81, where 1 is identical and 0 is chance) |
 
 ## Reproduce
 ```bash

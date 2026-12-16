@@ -69,7 +69,7 @@ def render() -> None:
         )
     c1, c2 = st.columns(2)
     with c1:
-        st.markdown("**2. Product lifecycle? No: every launch cohort fell together**")
+        st.markdown("**2. Product lifecycle? No: newer products sold fewer units too**")
         co = load("comp_by_cohort")
         fig = go.Figure()
         palette = [GRAY, BLUE, ORANGE, AQUA, YELLOW]
@@ -85,6 +85,10 @@ def render() -> None:
                 hovertemplate=name + "<br>%{x}: %{y:+.1%}<extra></extra>",
             )
         show(fig, pct_y=True, height=340)
+        st.caption(
+            "Comparable revenue growth by launch year. Every group sold fewer units in FY2014 and again in FY2015; "
+            "FY2013 launches still earned slightly more revenue in FY2015."
+        )
     with c2:
         st.markdown("**3. Timing: same-item revenue vs a year earlier, by month**")
         m = load("monthly_same_item_yoy", parse_dates=["month"])
@@ -100,7 +104,10 @@ def render() -> None:
             )
         fig.add_hline(y=0, line_color="#c3c2b7")
         show(fig, pct_y=True, height=340)
-        st.caption("FOODS turned negative in Oct 2012 and recovered in Apr 2014, matching Walmart's weak FY2014.")
+        st.caption(
+            "FOODS fell every month from Oct 2012 through Mar 2014, a stretch that spans Walmart's weak FY2014, "
+            "then swung around zero until mid-2015."
+        )
     st.markdown("**Is the decline robust to how 'existing products' is defined?**")
     sens = load("comp_sensitivity").pivot(index="definition", columns="fiscal_year", values="comp_growth")
     st.dataframe(sens.style.format("{:+.1%}").background_gradient(cmap="RdBu", vmin=-0.12, vmax=0.12, axis=None))

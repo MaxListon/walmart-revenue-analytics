@@ -17,8 +17,8 @@ centroids, not by hand, so a re-run cannot silently relabel them. Products are s
 first so results never depend on database row order.
 
 Silhouette around 0.2 means the segments are useful groupings of a continuum, not
-sharply separated types; the stability check reports how often products land in the
-same segment across different random starts.
+sharply separated types; the stability check reports how closely the groupings agree
+across different random starts (adjusted Rand index: 1 = identical, 0 = chance).
 """
 
 from __future__ import annotations
